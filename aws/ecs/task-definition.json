@@ -1,0 +1,33 @@
+
+{
+  "family": "cloud-cicd-task",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": [
+    "FARGATE"
+  ],
+  "cpu": "256",
+  "memory": "512",
+  "executionRoleArn": "arn:aws:iam::307217366029:role/cloud-cicd-ecs-task-execution-role",
+  "containerDefinitions": [
+    {
+      "name": "cloud-cicd-app",
+      "image": "307217366029.dkr.ecr.us-east-1.amazonaws.com/cloud-cicd-app:dae4d0cd57d769186d138738b877cd48f100dd37-50621318932-4",
+      "essential": true,
+      "portMappings": [
+        {
+          "containerPort": 5000,
+          "protocol": "tcp"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/cloud-cicd-app",
+          "awslogs-region": "us-east-1",
+          "awslogs-stream-prefix": "ecs",
+          "awslogs-create-group": "true"
+        }
+      }
+    }
+  ]
+}

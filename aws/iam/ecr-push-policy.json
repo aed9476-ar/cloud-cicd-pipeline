@@ -19,7 +19,7 @@
         "ecr:CompleteLayerUpload",
         "ecr:PutImage",
 	"ecr:BatchGetImage",
-	"ecr:GetDownloadUrlForLayer"
+  	"ecr:GetDownloadUrlForLayer"
       ],
       "Resource": "arn:aws:ecr:us-east-1:307217366029:repository/cloud-cicd-app"
     }
