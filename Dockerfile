@@ -10,4 +10,4 @@ COPY app/ ./app/
 
 EXPOSE 5000
 
-CMD ["gunicorn", "--workers", "1", "--bind", "0.0.0.0:5000", "app.app:app"]
+CMD ["gunicorn", "--workers", "1", "--worker-class", "gthread", "--threads", "4", "--timeout", "30", "--bind", "0.0.0.0:5000", "app.app:app"]

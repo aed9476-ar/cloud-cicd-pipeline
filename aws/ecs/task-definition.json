@@ -11,7 +11,7 @@
   "containerDefinitions": [
     {
       "name": "cloud-cicd-app",
-      "image": "307217366029.dkr.ecr.us-east-1.amazonaws.com/cloud-cicd-app:dae4d0cd57d769186d138738b877cd48f100dd37-50621318932-4",
+      "image": "307217366029.dkr.ecr.us-east-1.amazonaws.com/cloud-cicd-app:8ea2ac5cff4ebca3890e678c785e2ccc7686e2b2-50629368682-1",
       "essential": true,
       "portMappings": [
         {
