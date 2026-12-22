@@ -82,3 +82,41 @@ jobs:
           context: .
           push: true
           tags: ${{ steps.login-ecr.outputs.registry }}/cloud-cicd-app:${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+  deploy-to-ecs:
+    runs-on: ubuntu-latest
+
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    needs:
+      - push-to-ecr
+
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::307217366029:role/GitHubActionsECSDeployRole
+          aws-region: us-east-1
+
+      - name: Render ECS Task Definition
+        id: render-task-definition
+        uses: aws-actions/amazon-ecs-render-task-definition@v1
+        with:
+          task-definition: aws/ecs/task-definition.json
+          container-name: cloud-cicd-app
+          image: 307217366029.dkr.ecr.us-east-1.amazonaws.com/cloud-cicd-app:${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Deploy to Amazon ECS
+        uses: aws-actions/amazon-ecs-deploy-task-definition@v2
+        with:
+          task-definition: ${{ steps.render-task-definition.outputs.task-definition }}
+          service: cloud-cicd-service
+          cluster: cloud-cicd-cluster
+          wait-for-service-stability: true
