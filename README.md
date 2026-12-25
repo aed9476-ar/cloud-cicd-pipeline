@@ -270,6 +270,20 @@ The project was tested through the complete deployment workflow.
 - Health endpoint returned HTTP 200 OK.
 - ECS Service was scaled down to zero after validation to control costs.
 
+## Project Screenshots
+
+### Amazon ECR Repository
+![Amazon ECR Repository](docs/images/ecr-repository.jpg)
+
+### ECS Task Definition
+![ECS Task Definition](docs/images/ecs-task-definition.jpg)
+
+### ECS Container Configuration
+![ECS Container Configuration](docs/images/ecs-container-configuration.jpg)
+
+### CloudWatch Logs
+![CloudWatch Logs](docs/images/cloudwatch-logs.jpg)
+
 ## Future Improvements
 
 - Add automated deployment approval.
